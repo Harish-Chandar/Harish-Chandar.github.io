@@ -126,6 +126,98 @@
             h2 {
                 font-family: 'Roboto Mono', monospace !important;
             }
+            #section-progress {
+                --trace-color: rgb(8, 145, 178);
+                --trace-active-color: rgb(34, 211, 238);
+                --trace-label-color: rgb(148, 163, 184);
+                position: fixed;
+                top: 11vh;
+                right: max(calc((100vw - 56rem) / 2 - 6rem), 10rem);
+                bottom: 10vh;
+                width: 10rem;
+                z-index: 30;
+                display: none;
+            }
+            #section-progress .circuit-line {
+                position: absolute;
+                top: 0;
+                right: 4px;
+                bottom: 0;
+                width: 2px;
+                background: var(--trace-color);
+                opacity: 0.45;
+            }
+            #section-progress .circuit-fill {
+                position: absolute;
+                inset: 0;
+                background: var(--trace-active-color);
+                transform: scaleY(var(--page-progress, 0));
+                transform-origin: top;
+                box-shadow: 0 0 8px var(--trace-active-color);
+            }
+            #section-progress .circuit-node {
+                position: absolute;
+                left: calc(100% - 10px);
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                transform: translateY(-50%);
+                color: var(--trace-label-color);
+                font: 0.7rem 'Roboto Mono', monospace;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            #section-progress .circuit-label {
+                margin-left: 0.5rem;
+                transition: color 0.2s ease;
+            }
+            #section-progress .circuit-branch {
+                width: 1rem;
+                border-top: 1px solid var(--trace-color);
+                transition: border-color 0.2s ease;
+            }
+            #section-progress .circuit-dot {
+                width: 10px;
+                height: 10px;
+                border: 2px solid var(--trace-color);
+                border-radius: 50%;
+                background: rgb(2, 6, 23);
+                transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            }
+            #section-progress .circuit-node:hover,
+            #section-progress .circuit-node:focus-visible,
+            #section-progress .circuit-node.is-current {
+                color: var(--trace-active-color);
+            }
+            #section-progress .circuit-node:hover .circuit-branch,
+            #section-progress .circuit-node:focus-visible .circuit-branch,
+            #section-progress .circuit-node.is-current .circuit-branch {
+                border-color: var(--trace-active-color);
+            }
+            #section-progress .circuit-node:hover .circuit-dot,
+            #section-progress .circuit-node:focus-visible .circuit-dot,
+            #section-progress .circuit-node.is-current .circuit-dot {
+                border-color: var(--trace-active-color);
+                background: var(--trace-active-color);
+                box-shadow: 0 0 8px var(--trace-active-color);
+            }
+            #section-progress .circuit-node:focus-visible {
+                outline: 2px solid var(--trace-active-color);
+                outline-offset: 4px;
+            }
+            body.light-theme #section-progress {
+                --trace-color: rgb(107, 144, 125);
+                --trace-active-color: rgb(0, 110, 75);
+                --trace-label-color: rgb(71, 85, 105);
+            }
+            body.light-theme #section-progress .circuit-dot {
+                background: rgb(248, 250, 252);
+            }
+            @media (min-width: 1200px) {
+                #section-progress {
+                    display: block;
+                }
+            }
             #themeToggle {
                 display: inline-flex;
                 align-items: center;
@@ -258,6 +350,29 @@
         <button id="scrollToTop" class="fixed bottom-8 right-8 z-50 bg-cyan-500 hover:bg-cyan-600 text-white p-3 rounded-full shadow-lg transition">
             <i class="bi bi-arrow-up text-xl"></i>
         </button>
+        <aside id="section-progress" aria-label="Page progress">
+            <div class="circuit-line" aria-hidden="true">
+                <span class="circuit-fill"></span>
+            </div>
+            <a class="circuit-node" href="#education" aria-label="Education">
+                <span class="circuit-label">Education</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+            <a class="circuit-node" href="#experience" aria-label="Experience">
+                <span class="circuit-label">Experience</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+            <a class="circuit-node" href="#languages" aria-label="Languages">
+                <span class="circuit-label">Languages</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+            <a class="circuit-node" href="#projects" aria-label="Projects">
+                <span class="circuit-label">Projects</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+            <a class="circuit-node" href="#tools" aria-label="Tools">
+                <span class="circuit-label">Tools</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+            <a class="circuit-node" href="#awards" aria-label="Awards">
+                <span class="circuit-label">Awards</span><span class="circuit-branch"></span><span class="circuit-dot"></span>
+            </a>
+        </aside>
         <div class="max-w-4xl mx-auto px-6 py-20">
             <section id="home" class="mb-20">
                 <div class="mb-12">
@@ -290,7 +405,7 @@
                         <i class="bi bi-linkedin"></i>
                         <span class="social-pill">linkedin.com/in/harish-chandar</span>
                     </a>
-                    <a id="emailLink" href="mailto:harishschandar@gmail.com" aria-label="Email" class="social-link text-cyan-400 hover:text-cyan-300 transition text-2xl">
+                    <a id="emailLink" href="mailto:harishschandar@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email" class="social-link text-cyan-400 hover:text-cyan-300 transition text-2xl">
                         <i class="bi bi-envelope"></i>
                         <span class="social-pill">harishschandar@gmail.com<span class="copy-note">| Copied to Clipboard</span></span>
                     </a>
@@ -312,7 +427,7 @@
                                 <span class="text-cyan-300 text-sm font-semibold">B.S. Computer Science</span>
                             </div>
                         </div>
-                        <p class="text-gray-300 text-sm mb-4">#5 in the US for Computer Science. James Scholars Honors.</p>
+                        <p class="text-gray-300 text-sm mb-4">Ranked #5 Nationally for Computer Science • Grainger College of Engineering • James Scholars Honors</p>
                         <div class="flex flex-wrap gap-2 mb-6">
                             <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Data Structures</span>
                             <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Computer Architecture</span>
@@ -325,8 +440,8 @@
                                 <span class="font-semibold text-white">Illini Solar Car</span>
                                 <span class="text-gray-400 italic text-sm"> Strategy & Telemetry Team • Real-Time Systems</span>
                             </div>
-                            <p class="text-gray-300 text-sm">Optimized real-time data ingest pipeline for 2x message throughput using batch processing, contiguous memory allocation, and parallel processing techniques.</p>
-                            <p class="text-gray-300 text-sm">Processing 20k+ messages per second from MQTT transmission to QuestDB upload.</p>
+                            <p class="text-gray-300 text-sm">Optimized real-time data ingest pipeline for 50x message throughput using batch processing, contiguous memory allocation, and parallel processing techniques.</p>
+                            <p class="text-gray-300 text-sm">Processing 500+ messages per second from MQTT transmission to QuestDB upload.</p>
 						</div> 
                     </div>
                     <div class="card-hover bg-slate-900 bg-opacity-50 p-6 rounded-lg border border-gray-800">
@@ -449,50 +564,26 @@
                 <div class="space-y-6">
                     <div class="space-y-2">
                         <div class="flex gap-3 items-start mb-1">
-                            <i class="devicon-java-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
+                            <i class="devicon-cplusplus-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
                             <div class="flex-1 flex justify-between items-center gap-3">
-                                <span class="text-white font-semibold">Java <span class="text-gray-400 text-sm">(Classwork, Android)</span></span>
-                                <span class="text-gray-400 text-sm whitespace-nowrap">Advanced</span>
+                                <span class="text-white font-semibold">C++ <span class="text-gray-400 text-sm">(College Coursework, Data Structures)</span></span>
+                                <span class="text-gray-400 text-sm whitespace-nowrap">Intermediate</span>
                             </div>
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-2.5">
-                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 90%"></div>
+                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 85%"></div>
                         </div>
                     </div>
                     <div class="space-y-2">
-                        <div class="flex flex-row gap-3 items-start mb-1">
-                            <i class="devicon-typescript-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
+                        <div class="flex gap-3 items-start mb-1">
+                            <i class="devicon-java-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
                             <div class="flex-1 flex justify-between items-center gap-3">
-                                <span class="text-white font-semibold">JavaScript & TypeScript <span class="text-gray-400 text-sm">(Vanilla, React, React Native, Electron)</span></span>
+                                <span class="text-white font-semibold">Java <span class="text-gray-400 text-sm">(High School Classwork, Android)</span></span>
                                 <span class="text-gray-400 text-sm whitespace-nowrap">Advanced</span>
                             </div>
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-2.5">
                             <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 80%"></div>
-                        </div>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex gap-3 items-start mb-1">
-                            <i class="devicon-cplusplus-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
-                            <div class="flex-1 flex justify-between items-center gap-3">
-                                <span class="text-white font-semibold">C++ <span class="text-gray-400 text-sm">(Coursework, Data Structures)</span></span>
-                                <span class="text-gray-400 text-sm whitespace-nowrap">Intermediate</span>
-                            </div>
-                        </div>
-                        <div class="w-full bg-gray-800 rounded-full h-2.5">
-                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 75%"></div>
-                        </div>
-                    </div>
-                    <div class="space-y-2">
-                        <div class="flex gap-3 items-start mb-1">
-                            <i class="devicon-csharp-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
-                            <div class="flex-1 flex justify-between items-center gap-3">
-                                <span class="text-white font-semibold">C# <span class="text-gray-400 text-sm">(Classwork, Computational Science)</span></span>
-                                <span class="text-gray-400 text-sm whitespace-nowrap">Intermediate</span>
-                            </div>
-                        </div>
-                        <div class="w-full bg-gray-800 rounded-full h-2.5">
-                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 70%"></div>
                         </div>
                     </div>
                     <div class="space-y-2">
@@ -505,6 +596,30 @@
                         </div>
                         <div class="w-full bg-gray-800 rounded-full h-2.5">
                             <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex flex-row gap-3 items-start mb-1">
+                            <i class="devicon-typescript-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
+                            <div class="flex-1 flex justify-between items-center gap-3">
+                                <span class="text-white font-semibold">JavaScript & TypeScript <span class="text-gray-400 text-sm">(Vanilla, React, React Native, Electron)</span></span>
+                                <span class="text-gray-400 text-sm whitespace-nowrap">Intermediate</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex gap-3 items-start mb-1">
+                            <i class="devicon-csharp-plain text-cyan-400 flex-shrink-0 mt-0.5" style="font-size: 1.2rem;"></i>
+                            <div class="flex-1 flex justify-between items-center gap-3">
+                                <span class="text-white font-semibold">C# <span class="text-gray-400 text-sm">(High School Classwork, Computational Science)</span></span>
+                                <span class="text-gray-400 text-sm whitespace-nowrap">Intermediate</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-2.5">
+                            <div class="bg-cyan-500 h-2.5 rounded-full" style="width: 50%"></div>
                         </div>
                     </div>
                     <div class="space-y-2">
@@ -736,6 +851,52 @@
             const emailLink = document.getElementById('emailLink');
             const themeToggleBtn = document.getElementById('themeToggle');
             const leeExperienceLogo = document.getElementById('leeExperienceLogo');
+            const sectionProgress = document.getElementById('section-progress');
+            const sectionProgressNodes = sectionProgress ? Array.from(sectionProgress.querySelectorAll('.circuit-node')) : [];
+            let sectionProgressStops = [];
+
+            function refreshSectionProgress() {
+                const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                sectionProgressStops = sectionProgressNodes.map(node => {
+                    const target = document.querySelector(node.getAttribute('href') + ' h2');
+                    return target ? {
+                        node,
+                        position: Math.min(target.getBoundingClientRect().top + window.scrollY, maxScroll) / maxScroll
+                    } : null;
+                }).filter(Boolean);
+
+                sectionProgressStops.forEach(stop => {
+                    stop.node.style.top = `${stop.position * 100}%`;
+                });
+                updateSectionProgress();
+            }
+
+            function updateSectionProgress() {
+                if (!sectionProgress) return;
+
+                const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                sectionProgress.style.setProperty('--page-progress', Math.min(window.scrollY / maxScroll, 1));
+                const headingThreshold = window.scrollY + window.innerHeight * 0.35;
+                let activeStop = null;
+
+                sectionProgressStops.forEach(stop => {
+                    if (stop.position * maxScroll <= headingThreshold) activeStop = stop;
+                });
+                sectionProgressStops.forEach(stop => {
+                    const isCurrent = stop === activeStop;
+                    stop.node.classList.toggle('is-current', isCurrent);
+                    if (isCurrent) {
+                        stop.node.setAttribute('aria-current', 'location');
+                    } else {
+                        stop.node.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            refreshSectionProgress();
+            window.addEventListener('resize', refreshSectionProgress);
+            window.addEventListener('load', refreshSectionProgress);
+            window.addEventListener('scroll', updateSectionProgress, { passive: true });
 
             function setTheme(theme) {
                 const isLight = theme === 'light';
